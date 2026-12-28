@@ -148,18 +148,30 @@ VITE_ENABLE_DEMO_LOGIN=true
 
 ## Deployment
 
+### Backend (Railway)
+1. Push this repository to GitHub and create a project on [Railway](https://railway.com).
+2. Choose **Deploy from GitHub repo** and select this repository.
+3. In the service settings, set **Root Directory** to `/server`.
+4. Set the **Start Command** to `node server.js` (the server package also supports `npm start`).
+5. Add these service variables:
+   - `MONGO_URI` = your MongoDB Atlas connection string
+   - `JWT_SECRET` = a long random secret
+   - `CLIENT_URL` = your deployed Vercel frontend URL
+   - `NODE_ENV` = `production`
+   - `AI_API_KEY` = your Gemini API key (optional)
+6. Deploy the service, then open Railway's **Networking** settings and generate a public domain. Use that HTTPS domain for the frontend variables below.
+7. Confirm the backend is healthy at `https://<your-railway-domain>/api/health`.
+
 ### Frontend (Vercel)
 1. Import the repository in [Vercel](https://vercel.com).
 2. Set **Root Directory** to `client`.
 3. Add Environment Variables:
-   - `VITE_API_URL` = `https://<your-render-backend>.onrender.com/api`
-   - `VITE_SOCKET_URL` = `https://<your-render-backend>.onrender.com`
+   - `VITE_API_URL` = `https://<your-railway-domain>/api`
+   - `VITE_SOCKET_URL` = `https://<your-railway-domain>`
    - `VITE_ENABLE_DEMO_LOGIN` = `false` (recommended for production)
-4. Deploy — `client/vercel.json` handles SPA routing automatically.
+4. Redeploy the frontend after adding or changing environment variables. `client/vercel.json` handles SPA routing automatically.
 
-### Backend (Render)
-1. Create a new Web Service on [Render](https://render.com) (or use `render.yaml` Blueprint) with **Root Directory** `server`, **Build Command** `npm install`, **Start Command** `node server.js`.
-2. Set Environment Variables: `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` (your Vercel URL), `NODE_ENV=production`, and optionally `AI_API_KEY`.
+**Important:** Do not set `VITE_SOCKET_URL` to the Vercel frontend URL. Socket.IO must connect to the Railway backend domain.
 
 ---
 
