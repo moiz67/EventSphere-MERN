@@ -11,7 +11,17 @@ export const SocketProvider = ({ children }) => {
 
   useEffect(() => {
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    const socketUrl = import.meta.env.VITE_SOCKET_URL || (isLocal ? `http://${window.location.hostname}:5000` : window.location.origin);
+    const configuredSocketUrl = import.meta.env.VITE_SOCKET_URL?.trim();
+    const apiUrl = import.meta.env.VITE_API_URL?.trim()?.replace(/\/api\/?$/, '');
+    const socketUrl = configuredSocketUrl || apiUrl || (isLocal ? `http://${window.location.hostname}:5000` : null);
+
+    // Never fall back to the Vercel frontend origin in production.
+    if (!socketUrl) {
+      console.error('Socket.IO URL is missing. Set VITE_SOCKET_URL to your backend URL.');
+      setSocket(null);
+      return;
+    }
+
     const newSocket = io(socketUrl, {
       auth: { token: token || localStorage.getItem('eventsphere_token') },
       transports: ['websocket', 'polling'],
