@@ -1,5 +1,7 @@
 # EventSphere — Expo & Event Management Platform
 
+**Live Demo:** https://eventsphere-mern-client-dudq.vercel.app/
+
 **EventSphere** is a full-stack MERN (MongoDB, Express, React, Node.js) platform for trade show organizers, exhibitors, and attendees featuring interactive 3D floor plans, real-time Socket.IO synchronization, role-based dashboards, and an AI event concierge.
 
 ---
