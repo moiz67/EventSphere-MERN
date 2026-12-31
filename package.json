@@ -11,9 +11,13 @@
     "server": "node server/server.js",
     "client": "client\\node_modules\\.bin\\vite.cmd client",
     "dev": "concurrently \"node server/server.js\" \"client\\node_modules\\.bin\\vite.cmd client\"",
-    "seed": "node server/scripts/seed.js"
+    "seed": "node server/scripts/seed.js",
+    "postinstall": "npm install --prefix server --omit=dev"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
