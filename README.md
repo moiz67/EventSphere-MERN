@@ -150,30 +150,30 @@ VITE_ENABLE_DEMO_LOGIN=true
 
 ## Deployment
 
-### Backend (Railway)
-1. Push this repository to GitHub and create a project on [Railway](https://railway.com).
-2. Choose **Deploy from GitHub repo** and select this repository.
-3. In the service settings, set **Root Directory** to `/server`.
-4. Set the **Start Command** to `node server.js` (the server package also supports `npm start`).
-5. Add these service variables:
+### Backend (Bonto — Free Node.js Hosting)
+1. Open [Bonto](https://bonto.dev/hosting/nodejs), create a free account, and create a new Node.js app.
+2. Connect the GitHub repository `moiz67/EventSphere-MERN` using Bonto's Git deployment flow. Keep the app's project/root directory at the repository root (not `/client` or `/server`).
+3. The root `package.json` runs a `postinstall` step that installs the backend dependencies from `server/package.json`. The start command is already `node server/server.js`; Bonto supplies the `PORT` environment variable.
+4. Add these environment variables in the Bonto app settings:
    - `MONGO_URI` = your MongoDB Atlas connection string
    - `JWT_SECRET` = a long random secret
-   - `CLIENT_URL` = your deployed Vercel frontend URL
+   - `CLIENT_URL` = your deployed Vercel frontend URL (for example, `https://your-app.vercel.app`)
    - `NODE_ENV` = `production`
    - `AI_API_KEY` = your Gemini API key (optional)
-6. Deploy the service, then open Railway's **Networking** settings and generate a public domain. Use that HTTPS domain for the frontend variables below.
-7. Confirm the backend is healthy at `https://<your-railway-domain>/api/health`.
+5. Deploy the app and copy its HTTPS `.bonto.page` URL.
+6. Confirm the backend is healthy at `https://<your-bonto-domain>/api/health`.
+
+**Free-tier note:** Bonto currently lists 75 runtime hours/month, 512 MB RAM per app, and automatic sleep after 15 minutes of inactivity. The free app wakes when it receives a new request, so the first request after sleeping may take longer. Check Bonto's current limits before relying on it for a live production event.
 
 ### Frontend (Vercel)
-1. Import the repository in [Vercel](https://vercel.com).
-2. Set **Root Directory** to `client`.
-3. Add Environment Variables:
-   - `VITE_API_URL` = `https://<your-railway-domain>/api`
-   - `VITE_SOCKET_URL` = `https://<your-railway-domain>`
+1. Keep the existing frontend deployment on [Vercel](https://vercel.com), with **Root Directory** set to `client`.
+2. Set these Environment Variables in Vercel:
+   - `VITE_API_URL` = `https://<your-bonto-domain>/api`
+   - `VITE_SOCKET_URL` = `https://<your-bonto-domain>`
    - `VITE_ENABLE_DEMO_LOGIN` = `false` (recommended for production)
-4. Redeploy the frontend after adding or changing environment variables. `client/vercel.json` handles SPA routing automatically.
+3. Redeploy the frontend after adding or changing environment variables. `client/vercel.json` handles SPA routing automatically.
 
-**Important:** Do not set `VITE_SOCKET_URL` to the Vercel frontend URL. Socket.IO must connect to the Railway backend domain.
+**Important:** Do not set `VITE_SOCKET_URL` to the Vercel frontend URL. REST API requests and Socket.IO must connect to the Bonto backend domain. The backend already reads `CLIENT_URL` for Express CORS and Socket.IO CORS.
 
 ---
 
